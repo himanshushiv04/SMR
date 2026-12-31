@@ -1,0 +1,54 @@
+<mvc:View
+    controllerName="invoice01_dev.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    height="100%"
+>
+    <tnt:ToolPage id="toolPage">
+        <!-- Header -->
+        <tnt:header>
+            <tnt:ToolHeader id="_IDGenToolHeader">
+                <Button
+                    id="sideNavigationToggleButton"
+                    icon="sap-icon://menu2"
+                    type="Transparent"
+                    press=".onSideNavButtonPress"
+                />
+                <Title
+                    id="_IDGenTitle"
+                    text="Invoice Management"
+                    level="H1"
+                    titleStyle="H4"
+                    class="Bold"
+                />
+                <ToolbarSpacer id="_IDGenToolbarSpacer2" />
+            </tnt:ToolHeader>
+        </tnt:header>
+
+        <!-- Side Navigation -->
+        <tnt:sideContent>
+            <tnt:SideNavigation
+                id="sideNavigation"
+                width="150px"
+            >
+                <tnt:NavigationList id="navigationList">
+                    <tnt:NavigationListItem
+                        id="dashboardNav"
+                        icon="sap-icon://home"
+                        text="Dashboard"
+                        select=".onNavItemSelect"
+                        key="dashboard"
+                    />
+
+                </tnt:NavigationList>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+
+        <!-- Main Content -->
+        <tnt:mainContents>
+            <App id="app" />
+        </tnt:mainContents>
+    </tnt:ToolPage>
+</mvc:View>

@@ -1,0 +1,119 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "invoice01_dev",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.3"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.18.6",
+      "toolsId": "40836ed7-c909-4188-a8a4-53d3191ed472"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.140.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.tnt": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "invoice01_dev.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "invoice01_dev.view",
+        "async": true
+      },
+      "routes": [
+        {
+          "name": "dashboard",
+          "pattern": "",
+          "target": "dashboard"
+        },
+        {
+          "pattern": "dashboard",
+          "name": "dashboardExplicit",
+          "target": "dashboard"
+        },
+        {
+          "pattern": "amend/{invoiceId}",
+          "name": "amend",
+          "target": "amend"
+        }
+        
+      ],
+      "targets": {
+        "dashboard": {
+          "viewType": "XML",
+          "viewId": "dashboard",
+          "viewName": "Dashboard",
+          "viewLevel": 0
+        },
+        "amend": {
+          "viewType": "XML",
+          "viewId": "amend",
+          "viewName": "Amend",
+          "viewLevel": 2
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "invoice01_dev.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "invoice01_dev"
+  }
+}

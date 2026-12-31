@@ -1,0 +1,569 @@
+<mvc:View
+    controllerName="invoice01_dev.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="dashboardPage"
+        showHeader="false"
+    >
+        <content>
+            <FlexBox
+                id="statusTiles"
+                wrap="Wrap"
+                class="tileContainer sapUiSmallMarginBegin sapUiSmallMarginTop"
+                justifyContent="Start"
+            >
+                <!-- Total Invoices Scanned -->
+                <GenericTile
+                    id="totalInvoiceTile"
+                    class="sapUiTinyMarginEnd sapUiTinyMarginBottom statusCard"
+                    subheader="Total Invoices Scanned"
+                    frameType="OneByOne"
+                    press=".onFilterByStatus"
+                >
+                    <customData>
+                        <core:CustomData
+                            key="status"
+                            value="Total Invoices Scanned"
+                        />
+                    </customData>
+                    <TileContent id="totalInvoiceContent">
+                        <NumericContent
+                            id="totalInvoiceCounter"
+                            value="{status>/statusCounts/total}"
+                            icon="sap-icon://document-text"
+                            valueColor="Good"
+                        />
+                    </TileContent>
+                </GenericTile>
+
+                <!-- Open -->
+                <GenericTile
+                    id="openInvoiceTile"
+                    class="sapUiTinyMarginEnd sapUiTinyMarginBottom statusCard"
+                    subheader="Open"
+                    frameType="OneByOne"
+                    press=".onFilterByStatus"
+                >
+                    <customData>
+                        <core:CustomData
+                            key="status"
+                            value="Open"
+                        />
+                    </customData>
+                    <TileContent id="openInvoiceContent">
+                        <NumericContent
+                            id="openInvoiceCounter"
+                            value="{status>/statusCounts/open}"
+                            icon="sap-icon://pending"
+                            valueColor="Critical"
+                        />
+                    </TileContent>
+                </GenericTile>
+
+                <!-- Amended -->
+                <GenericTile
+                    id="amendedInvoiceTile"
+                    class="sapUiTinyMarginEnd sapUiTinyMarginBottom statusCard"
+                    subheader="Amended"
+                    frameType="OneByOne"
+                    press=".onFilterByStatus"
+                >
+                    <customData>
+                        <core:CustomData
+                            key="status"
+                            value="Amended"
+                        />
+                    </customData>
+                    <TileContent id="amendedInvoiceContent">
+                        <NumericContent
+                            id="amendedInvoiceCounter"
+                            value="{status>/statusCounts/amended}"
+                            icon="sap-icon://edit"
+                            valueColor="Neutral"
+                        />
+                    </TileContent>
+                </GenericTile>
+
+                <!-- SI Posted -->
+                <GenericTile
+                    id="postedInvoiceTile"
+                    class="sapUiTinyMarginEnd sapUiTinyMarginBottom statusCard"
+                    subheader="SI Posted"
+                    frameType="OneByOne"
+                    press=".onFilterByStatus"
+                >
+                    <customData>
+                        <core:CustomData
+                            key="status"
+                            value="SI Posted"
+                        />
+                    </customData>
+                    <TileContent id="postedInvoiceContent">
+                        <NumericContent
+                            id="postedInvoiceCounter"
+                            value="{status>/statusCounts/posted}"
+                            icon="sap-icon://accept"
+                            valueColor="Good"
+                        />
+                    </TileContent>
+                </GenericTile>
+
+                <!-- SI Parked -->
+                <GenericTile
+                    id="parkedInvoiceTile"
+                    class="sapUiTinyMarginEnd sapUiTinyMarginBottom statusCard"
+                    subheader="SI Parked"
+                    frameType="OneByOne"
+                    press=".onFilterByStatus"
+                >
+                    <customData>
+                        <core:CustomData
+                            key="status"
+                            value="SI Parked"
+                        />
+                    </customData>
+                    <TileContent id="parkedInvoiceContent">
+                        <NumericContent
+                            id="parkedInvoiceCounter"
+                            value="{status>/statusCounts/parked}"
+                            icon="sap-icon://pending"
+                            valueColor="Neutral"
+                        />
+                    </TileContent>
+                </GenericTile>
+
+                <!-- Await PO -->
+                <GenericTile
+                    id="awaitPOTile"
+                    class="sapUiTinyMarginEnd sapUiTinyMarginBottom statusCard"
+                    subheader="Await PO"
+                    frameType="OneByOne"
+                    press=".onFilterByStatus"
+                >
+                    <customData>
+                        <core:CustomData
+                            key="status"
+                            value="Await PO"
+                        />
+                    </customData>
+                    <TileContent id="awaitPOContent">
+                        <NumericContent
+                            id="awaitPOCounter"
+                            value="{status>/statusCounts/awaitPO}"
+                            icon="sap-icon://pending"
+                            valueColor="Critical"
+                        />
+                    </TileContent>
+                </GenericTile>
+
+                <!-- Rejected / Cancelled -->
+                <GenericTile
+                    id="rejectedInvoiceTile"
+                    class="sapUiTinyMarginEnd sapUiTinyMarginBottom statusCard"
+                    subheader="Rejected / Cancelled"
+                    frameType="OneByOne"
+                    press=".onFilterByStatus"
+                >
+                    <customData>
+                        <core:CustomData
+                            key="status"
+                            value="Cancelled"
+                        />
+                    </customData>
+                    <TileContent id="rejectedInvoiceContent">
+                        <NumericContent
+                            id="rejectedInvoiceCounter"
+                            value="{status>/statusCounts/cancelled}"
+                            icon="sap-icon://decline"
+                            valueColor="Error"
+                        />
+                    </TileContent>
+                </GenericTile>
+            </FlexBox>
+
+            <!-- Invoice Requests -->
+            <Panel
+                id="requestsPanel"
+                headerText="Invoice Requests"
+                class="sapUiSmallMargin"
+            >
+                <VBox
+                    id="requestsContainer"
+                    height="calc(100vh - 200px)"
+                >
+                    <!-- Table Header with Actions -->
+                    <HBox
+                        id="tableHeader"
+                        justifyContent="SpaceBetween"
+                        alignItems="Center"
+                        class="sapUiSmallMarginBottom"
+                    >
+                        <Title
+                            id="activeRequestsTitle"
+                            text="Active Invoices"
+                            level="H2"
+                        />
+                        <HBox id="tableActions">
+                            <SearchField
+                                id="searchField"
+                                width="300px"
+                                placeholder="Search invoices..."
+                                search=".onSearch"
+                            />
+                            <Button
+                                id="clearFilterButton"
+                                icon="sap-icon://clear-filter"
+                                press=".clearFilters"
+                                tooltip="Clear Filters"
+                                class="sapUiTinyMarginBegin"
+                            />
+                            <Button
+                                id="refreshButton"
+                                icon="sap-icon://refresh"
+                                press=".onRefreshData"
+                                tooltip="Refresh Data"
+                                class="sapUiTinyMarginBegin"
+                            />
+                        </HBox>
+                    </HBox>
+
+                    <!-- Scrollable Table -->
+                    <ScrollContainer
+                        id="tableScrollContainer"
+                        horizontal="true"
+                        vertical="true"
+                        height="calc(100vh - 250px)"
+                        width="100%"
+                    >
+                        <Table
+    id="requestsTable"
+    items="{activeRequests>/invoices}"
+    sticky="ColumnHeaders"
+    alternateRowColors="true"
+    growing="true"
+    growingScrollToLoad="true"
+    fixedLayout="true"
+    noDataText="No invoice requests found"
+    ariaLabelledBy="activeRequestsTitle"
+>
+    <!-- Columns with Filters -->
+    <columns>
+        <Column
+            id="colInvoiceNumber"
+            width="8rem"
+        >
+            <VBox id="_IDGenVBox1">
+                <Text id="_IDGenText7" text="Invoice Number" class="sapUiTinyMarginBottom" />
+                <Input
+                    id="filterInvoiceNumber"
+                    placeholder=""
+                    width="100%"
+                    liveChange=".onColumnFilter"
+                >
+                    <customData>
+                        <core:CustomData key="filterProperty" value="invoiceNumber" />
+                    </customData>
+                </Input>
+            </VBox>
+        </Column>
+
+        <Column
+            id="colVendorName"
+            width="12rem"
+            minScreenWidth="Tablet"
+            demandPopin="true"
+        >
+            <VBox id="_IDGenVBox2">
+                <Text id="_IDGenText9" text="Vendor Name" class="sapUiTinyMarginBottom" />
+                <Input
+                    id="filterVendorName"
+                    placeholder=""
+                    width="100%"
+                    liveChange=".onColumnFilter"
+                >
+                    <customData>
+                        <core:CustomData key="filterProperty" value="vendorName" />
+                    </customData>
+                </Input>
+            </VBox>
+        </Column>
+
+        <Column
+            id="colPORef"
+            width="8rem"
+            minScreenWidth="Tablet"
+            demandPopin="true"
+        >
+            <VBox id="_IDGenVBox3">
+                <Text id="_IDGenText10" text="PO Reference" class="sapUiTinyMarginBottom" />
+                <Input
+                    id="filterPORef"
+                    placeholder=""
+                    width="100%"
+                    liveChange=".onColumnFilter"
+                >
+                    <customData>
+                        <core:CustomData key="filterProperty" value="poReference" />
+                    </customData>
+                </Input>
+            </VBox>
+        </Column>
+
+        <Column
+            id="colInvoiceAmount"
+            width="8rem"
+            minScreenWidth="Tablet"
+            demandPopin="true"
+        >
+            <VBox id="_IDGenVBox4">
+                <Text id="_IDGenText11" text="Amount" class="sapUiTinyMarginBottom" />
+                <Input
+                    id="filterAmount"
+                    placeholder=""
+                    width="100%"
+                    liveChange=".onColumnFilter"
+                >
+                    <customData>
+                        <core:CustomData key="filterProperty" value="invoiceAmount" />
+                    </customData>
+                </Input>
+            </VBox>
+        </Column>
+
+        <Column
+            id="colSapInvoice"
+            width="8rem"
+            minScreenWidth="Tablet"
+            demandPopin="true"
+        >
+            <VBox id="_IDGenVBox6">
+                <Text id="_IDGenText12" text="SAP Invoice" class="sapUiTinyMarginBottom" />
+                <Input
+                    id="filterSapInvoice"
+                    placeholder=""
+                    width="100%"
+                    liveChange=".onColumnFilter"
+                >
+                    <customData>
+                        <core:CustomData key="filterProperty" value="sapInvoice" />
+                    </customData>
+                </Input>
+            </VBox>
+        </Column>
+
+        <Column
+            id="colSapFiscalYear"
+            width="8rem"
+            minScreenWidth="Tablet"
+            demandPopin="true"
+        >
+            <VBox id="_IDGenVBox7">
+                <Text id="_IDGenText13" text="SAP Fiscal Year" class="sapUiTinyMarginBottom" />
+                <Input
+                    id="filterSapFiscalYear"
+                    placeholder=""
+                    width="100%"
+                    liveChange=".onColumnFilter"
+                >
+                    <customData>
+                        <core:CustomData key="filterProperty" value="sapFiscalYear" />
+                    </customData>
+                </Input>
+            </VBox>
+        </Column>
+
+        <Column
+            id="colStatus"
+            width="8rem"
+            demandPopin="true"
+        >
+            <VBox id="_IDGenVBox8">
+                <Text id="_IDGenText14" text="Status" class="sapUiTinyMarginBottom" />
+                <Input
+                    id="filterStatus"
+                    placeholder=""
+                    width="100%"
+                    liveChange=".onColumnFilter"
+                >
+                    <customData>
+                        <core:CustomData key="filterProperty" value="status" />
+                    </customData>
+                </Input>
+            </VBox>
+        </Column>
+
+        <Column
+            id="colUploadedDate"
+            width="8rem"
+        >
+            <VBox id="_IDGenVBox9">
+                <Text id="_IDGenText15" text="Uploaded Date" class="sapUiTinyMarginBottom" />
+                <Input
+                    id="filterUploadedDate"
+                    placeholder=""
+                    width="100%"
+                    liveChange=".onColumnFilter"
+                >
+                    <customData>
+                        <core:CustomData key="filterProperty" value="uploadedDate" />
+                    </customData>
+                </Input>
+            </VBox>
+        </Column>
+
+        <Column
+            id="colDate"
+            width="8rem"
+            demandPopin="true"
+        >
+            <VBox id="_IDGenVBox10">
+                <Text id="_IDGenText16" text="Invoice Date" class="sapUiTinyMarginBottom" />
+                <Input
+                    id="filterDate"
+                    placeholder=""
+                    width="100%"
+                    liveChange=".onColumnFilter"
+                >
+                    <customData>
+                        <core:CustomData key="filterProperty" value="date" />
+                    </customData>
+                </Input>
+            </VBox>
+        </Column>
+
+       <Column
+    id="colActions"
+    width="6rem"
+    hAlign="Center"
+>
+    <VBox id="_IDGenVBox11">
+        <Text id="_IDGenText17" text="Actions" class="sapUiTinyMarginBottom" />
+        <!-- Empty Input to match spacing -->
+        <Input 
+            id="_IDGenInput"
+            enabled="false"
+            visible="false"
+            width="100%"
+            editable="false"
+        />
+    </VBox>
+</Column>
+    </columns>
+
+                            <!-- Rows -->
+                            <items>
+                                <ColumnListItem
+                                    id="columnListItem"
+                                    type="Active"
+                                >
+                                    <cells>
+                                        <!-- Invoice No -->
+                                        <Text
+                                            id="invoiceNumber"
+                                            text="{activeRequests>invoiceNumber}"
+                                        />
+
+                                        <!-- Vendor Name -->
+                                        <Text
+                                            id="vendorName"
+                                            text="{activeRequests>vendorName}"
+                                        />
+
+                                        <!-- PO Reference -->
+                                        <Text
+                                            id="poRef"
+                                            text="{activeRequests>poReference}"
+                                        />
+
+                                        <!-- Amount -->
+                                        <HBox
+                                            id="_IDGenHBox8"
+                                            alignItems="Center"
+                                        >
+                                            <Text
+                                                id="invoiceAmount"
+                                                text="{activeRequests>invoiceAmount}"
+                                            />
+                                            <Text
+                                                id="invoiceCurrency"
+                                                text="{activeRequests>currency}"
+                                                class="sapUiTinyMarginBegin"
+                                            />
+                                        </HBox>
+                                        <!-- SAP Invoice -->
+                                        <HBox
+                                            id="hboxSapInvoice"
+                                            alignItems="Center"
+                                        >
+                                            <Text
+                                                id="txtSapInvoice"
+                                                text="{activeRequests>sapInvoice}"
+                                            />
+                                        </HBox>
+                                        <!-- SAP Fiscal Year -->
+                                        <HBox
+                                            id="hboxSapFiscalYear"
+                                            alignItems="Center"
+                                        >
+                                            <Text
+                                                id="txtSapFiscalYear"
+                                                text="{activeRequests>sapFiscalYear}"
+                                            />
+                                        </HBox>
+
+                                        <!-- Status -->
+                                        <ObjectStatus
+                                            id="invoiceStatus"
+                                            text="{activeRequests>status}"
+                                            state="{= ${activeRequests>status} === 'Open' ? 'Warning' : 
+             ${activeRequests>status} === 'Posted' ? 'Success' : 
+             ${activeRequests>status} === 'Cancelled' ? 'Error' : 'None'}"
+                                        />
+                                        <!-- uploadedDate date -->
+                                        <Text
+                                            id="uploadedDate"
+                                            text="{activeRequests>uploadedDate}"
+                                        />
+
+                                        <!-- Date -->
+                                        <Text
+                                            id="invoiceDate1"
+                                            text="{activeRequests>date}"
+                                        />
+
+                                        <!-- Actions -->
+                                        <HBox
+                                            id="_IDGenHBox7"
+                                            justifyContent="Center"
+                                        >
+                                            <Button
+                                                id="actionBtn"
+                                                icon="sap-icon://overflow"
+                                                tooltip="Actions"
+                                                press=".onActionMenuPress"
+                                            >
+                                                <customData>
+                                                    <core:CustomData
+                                                        key="instanceId"
+                                                        value="{activeRequests>instanceId}"
+                                                    />
+                                                    <core:CustomData
+                                                        key="status"
+                                                        value="{activeRequests>status}"
+                                                    />
+                                                </customData>
+                                            </Button>
+                                        </HBox>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </ScrollContainer>
+                </VBox>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

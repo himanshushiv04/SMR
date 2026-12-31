@@ -1,0 +1,428 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="rejectDialog"
+        title="Select Rejection Reasons"
+        type="Message"
+        draggable="true"
+        resizable="true"
+        contentWidth="700px"
+        contentHeight="550px"
+    >
+        <VBox
+            id="_IDGenVBox5"
+            class="sapUiSmallMargin"
+        >
+            <!-- SM Company Name -->
+            <HBox
+                id="_IDGenHBox15"
+                alignItems="Center"
+                class="sapUiTinyMarginBottom"
+            >
+                <CheckBox
+                    id="_IDGenCheckBox"
+                    selected="{reject>/rejectionReasons/companyName/selected}"
+                />
+                <Label
+                    id="_IDGenLabel16"
+                    text="SM Company Name"
+                    width="220px"
+                />
+                <Input
+                    id="companyNameInp"
+                    value="{reject>/rejectionReasons/companyName/comment}"
+                    placeholder="Enter valid company name"
+                    visible="{reject>/rejectionReasons/companyName/selected}"
+                    width="350px"
+                    required="true"
+                    class="sapUiTinyMarginBegin"
+                />
+            </HBox>
+
+            <!-- SM Company TIN -->
+            <HBox
+                id="_IDGenHBox18"
+                alignItems="Center"
+                class="sapUiTinyMarginBottom"
+            >
+                <CheckBox
+                    id="_IDGenCheckBox1"
+                    selected="{reject>/rejectionReasons/companyTIN/selected}"
+                />
+                <Label
+                    id="_IDGenLabel17"
+                    text="SM Company TIN"
+                    width="220px"
+                />
+                <Input
+                    id="companyTINInput"
+                    value="{reject>/rejectionReasons/companyTIN/comment}"
+                    placeholder="Enter valid company TIN"
+                    visible="{reject>/rejectionReasons/companyTIN/selected}"
+                    width="350px"
+                    required="true"
+                    class="sapUiTinyMarginBegin"
+                />
+            </HBox>
+
+            <!-- SM Company Address -->
+            <HBox
+                id="_IDGenHBox19"
+                alignItems="Center"
+                class="sapUiTinyMarginBottom"
+            >
+                <CheckBox
+                    id="_IDGenCheckBox2"
+                    selected="{reject>/rejectionReasons/companyAddress/selected}"
+                />
+                <Label
+                    id="_IDGenLabel18"
+                    text="SM Company Address"
+                    width="220px"
+                />
+                <Input
+                    id="companyAddressInput"
+                    value="{reject>/rejectionReasons/companyAddress/comment}"
+                    placeholder="Enter valid company address"
+                    visible="{reject>/rejectionReasons/companyAddress/selected}"
+                    width="350px"
+                    required="true"
+                    class="sapUiTinyMarginBegin"
+                />
+            </HBox>
+
+            <!-- Invoice Date -->
+            <HBox
+                id="_IDGenHBox20"
+                alignItems="Center"
+                class="sapUiTinyMarginBottom"
+            >
+                <CheckBox
+                    id="_IDGenCheckBox3"
+                    selected="{reject>/rejectionReasons/invoiceDate/selected}"
+                />
+                <Label
+                    id="_IDGenLabel19"
+                    text="Invoice Date"
+                    width="220px"
+                />
+                <Input
+                    id="invoiceDateInp"
+                    value="{reject>/rejectionReasons/invoiceDate/comment}"
+                    placeholder="Enter valid invoice date"
+                    visible="{reject>/rejectionReasons/invoiceDate/selected}"
+                    width="350px"
+                    required="true"
+                    class="sapUiTinyMarginBegin"
+                />
+            </HBox>
+
+            <!-- Description -->
+            <HBox
+                id="_IDGenHBox21"
+                alignItems="Center"
+                class="sapUiTinyMarginBottom"
+            >
+                <CheckBox
+                    id="_IDGenCheckBox4"
+                    selected="{reject>/rejectionReasons/description/selected}"
+                />
+                <Label
+                    id="_IDGenLabel20"
+                    text="Description"
+                    width="220px"
+                />
+                <Input
+                    id="descriptionInput"
+                    value="{reject>/rejectionReasons/description/comment}"
+                    placeholder="Enter valid description"
+                    visible="{reject>/rejectionReasons/description/selected}"
+                    width="350px"
+                    required="true"
+                    class="sapUiTinyMarginBegin"
+                />
+            </HBox>
+
+            <!-- VAT Amount -->
+            <HBox
+                id="_IDGenHBox22"
+                alignItems="Center"
+                class="sapUiTinyMarginBottom"
+            >
+                <CheckBox
+                    id="_IDGenCheckBox5"
+                    selected="{reject>/rejectionReasons/vatAmount/selected}"
+                />
+                <Label
+                    id="_IDGenLabel21"
+                    text="VAT Amount"
+                    width="220px"
+                />
+                <Input
+                    id="vatAmountInput"
+                    value="{reject>/rejectionReasons/vatAmount/comment}"
+                    placeholder="Enter valid VAT amount"
+                    visible="{reject>/rejectionReasons/vatAmount/selected}"
+                    width="350px"
+                    required="true"
+                    class="sapUiTinyMarginBegin"
+                />
+            </HBox>
+
+            <!-- Duplicate Invoice Copy -->
+            <HBox
+                id="_IDGenHBox23"
+                alignItems="Center"
+                class="sapUiTinyMarginBottom"
+            >
+                <CheckBox
+                    id="_IDGenCheckBox6"
+                    selected="{reject>/rejectionReasons/duplicateCopy/selected}"
+                    select=".onDuplicateCopySelect"
+                />
+                <Label
+                    id="_IDGenLabel22"
+                    text="Duplicate Invoice Copy"
+                    width="220px"
+                />
+                <Input
+                    id="duplicateCopyInput"
+                    value="{reject>/rejectionReasons/duplicateCopy/comment}"
+                    placeholder="Please resubmit the original copy of the invoice"
+                    visible="{reject>/rejectionReasons/duplicateCopy/selected}"
+                    width="350px"
+                    required="true"
+                    class="sapUiTinyMarginBegin"
+                />
+            </HBox>
+
+            <!-- No Total Extended Price -->
+            <HBox
+                id="_IDGenHBox24"
+                alignItems="Center"
+                class="sapUiTinyMarginBottom"
+            >
+                <CheckBox
+                    id="_IDGenCheckBox7"
+                    selected="{reject>/rejectionReasons/noTotalExtendedPrice/selected}"
+                />
+                <Label
+                    id="_IDGenLabel23"
+                    text="No Total Extended Price"
+                    width="220px"
+                />
+                <Input
+                    id="noTotalExtendedPriceInput"
+                    value="{reject>/rejectionReasons/noTotalExtendedPrice/comment}"
+                    placeholder="Enter valid total extended price"
+                    visible="{reject>/rejectionReasons/noTotalExtendedPrice/selected}"
+                    width="350px"
+                    required="true"
+                    class="sapUiTinyMarginBegin"
+                />
+            </HBox>
+
+            <!-- No Total Invoice Amount -->
+            <HBox
+                id="_IDGenHBox25"
+                alignItems="Center"
+                class="sapUiTinyMarginBottom"
+            >
+                <CheckBox
+                    id="_IDGenCheckBox8"
+                    selected="{reject>/rejectionReasons/noTotalInvoiceAmount/selected}"
+                />
+                <Label
+                    id="_IDGenLabel24"
+                    text="No Total Invoice Amount"
+                    width="220px"
+                />
+                <Input
+                    id="noTotalInvoiceAmountInput"
+                    value="{reject>/rejectionReasons/noTotalInvoiceAmount/comment}"
+                    placeholder="Enter valid total invoice amount"
+                    visible="{reject>/rejectionReasons/noTotalInvoiceAmount/selected}"
+                    width="350px"
+                    required="true"
+                    class="sapUiTinyMarginBegin"
+                />
+            </HBox>
+
+            <!-- Discrepancy -->
+            <HBox
+                id="_IDGenHBox28"
+                alignItems="Center"
+                class="sapUiTinyMarginBottom"
+            >
+                <CheckBox
+                    id="discsrepancyCheckbox"
+                    selected="{reject>/rejectionReasons/discrepancy/selected}"
+                    select=".onDiscrepancySelect"
+                />
+                <Label
+                    id="_IDGenLabel27"
+                    text="Discrepancy"
+                    width="220px"
+                />
+                <TextArea
+                    id="discrepancyInput"
+                    value="{reject>/rejectionReasons/discrepancy/comment}"
+                    placeholder="Enter discrepancy reason"
+                    visible="{reject>/rejectionReasons/discrepancy/selected}"
+                    width="350px"
+                    rows="3"
+                    growing="true"
+                    growingMaxLines="6"
+                    required="true"
+                    class="sapUiTinyMarginBegin"
+                />
+            </HBox>
+            <!-- Company Code -->
+            <HBox
+                id="_IDGenHBoxCC"
+                alignItems="Center"
+                class="sapUiTinyMarginBottom"
+            >
+                <Label
+                    id="_IDGenLabel40"
+                    text=""
+                    width="30px"
+                />
+                <Label
+                    id="_IDGenLabel41"
+                    text="Company Code*"
+                    width="220px"
+                />
+                <Input
+                    id="companyCodeInput"
+                    value="{reject>/rejectionReasons/companyCode/comment}"
+                    placeholder="Enter Company Code"
+                    width="350px"
+                    required="true"
+                    class="sapUiTinyMarginBegin"
+                />
+            </HBox>
+            <!-- Vendor Code show as Legacy Code but send  it as "vendorCode" -->
+            <HBox
+                id="_IDGenHBoxVC"
+                alignItems="Center"
+                class="sapUiTinyMarginBottom"
+            >
+                <Label
+                    id="_IDGenLabel38"
+                    text=""
+                    width="30px"
+                />
+                <Label
+                    id="_IDGenLabel39"
+                    text="Legacy Code*"
+                    width="220px"
+                />
+                <Input
+                    id="vendorCodeInput"
+                    value="{reject>/rejectionReasons/vendorCode/comment}"
+                    placeholder="Enter Legacy Code"
+                    width="350px"
+                    required="true"
+                    class="sapUiTinyMarginBegin"
+                />
+            </HBox>
+
+            <!-- SI Number -->
+            <HBox
+                id="_IDGenHBoxSI"
+                alignItems="Center"
+                class="sapUiTinyMarginBottom"
+            >
+                <Label
+                    id="_IDGenLabel36"
+                    text=""
+                    width="30px"
+                />
+                <Label
+                    id="_IDGenLabel37"
+                    text="SI Number*"
+                    width="220px"
+                />
+                <Input
+                    id="siNumberInput"
+                    value="{reject>/rejectionReasons/sINumber/comment}"
+                    placeholder="Enter SI Number"
+                    width="350px"
+                    required="true"
+                    class="sapUiTinyMarginBegin"
+                />
+            </HBox>
+            <!-- SM Headquarters Location* -->
+
+            <HBox
+                id="_IDGenHBox26"
+                alignItems="Center"
+                class="sapUiTinyMarginBottom"
+            >
+                <Label
+                    id="_IDGenLabel25"
+                    text=""
+                    width="30px"
+                />
+                <Label
+                    id="_IDGenLabel26"
+                    text="SM Headquarters Location*"
+                    width="220px"
+                />
+                <Input
+                    id="headquartersLocationInput"
+                    value="{reject>/rejectionReasons/headquartersLocation/comment}"
+                    placeholder="Enter SM Headquarters Location"
+                    width="350px"
+                    required="true"
+                    class="sapUiTinyMarginBegin"
+                />
+            </HBox>
+            <!-- SM Contact Person* -->
+
+            <HBox
+                id="_IDGenHBox27"
+                alignItems="Center"
+                class="sapUiTinyMarginBottom"
+            >
+                <Label
+                    id="_IDGenLabel28"
+                    text=""
+                    width="30px"
+                />
+                <Label
+                    id="_IDGenLabel29"
+                    text="SM Contact Person*"
+                    width="220px"
+                />
+                <Input
+                    id="contactPersonNameInput"
+                    value="{reject>/rejectionReasons/contactPersonName/comment}"
+                    placeholder="Enter SM Contact Person"
+                    width="350px"
+                    required="true"
+                    class="sapUiTinyMarginBegin"
+                />
+            </HBox>
+        </VBox>
+
+        <endButton>
+            <Button
+                id="_IDGenButton1"
+                text="Cancel"
+                press=".onCloseRejectDialog"
+            />
+        </endButton>
+        <beginButton>
+            <Button
+                id="_IDGenButton2"
+                text="Submit"
+                type="Emphasized"
+                press=".onSubmitRejectReasons"
+            />
+        </beginButton>
+    </Dialog>
+</core:FragmentDefinition>

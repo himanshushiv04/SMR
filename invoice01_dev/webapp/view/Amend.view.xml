@@ -1,0 +1,626 @@
+<mvc:View
+    controllerName="invoice01_dev.controller.Amend"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Page
+        id="amendPage"
+        title="Amend Invoice"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+    >
+        <content>
+            <layout:VerticalLayout
+                id="_IDGenVerticalLayout"
+                width="100%"
+            >
+                <!-- Invoice Header Section -->
+                <Panel
+                    id="invoiceHeaderPanel"
+                    headerText="Invoice Header"
+                >
+                    <f:SimpleForm
+                        id="invoiceHeaderForm"
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        emptySpanXL="0"
+                        emptySpanL="0"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="3"
+                        columnsL="3"
+                        columnsM="2"
+                        singleContainerFullSize="false"
+                    >
+                        <f:content>
+                            <!-- Vendor Information Section -->
+                            <core:Title
+                                id="_IDGenTitle1"
+                                text="Vendor Information"
+                            />
+
+                            <Label
+                                id="_IDGenLabel32"
+                                text="Vendor ID"
+                            />
+                            <Input
+                                id="vendorIdInput"
+                                value="{/invoice/vendorID}"
+                                placeholder="Enter Vendor ID"
+                                width="100%"
+                                editable="false"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="_IDGenLabel31"
+                                text="Vendor Name"
+                            />
+                            <Input
+                                id="vendorNameInp"
+                                value="{/invoice/vendorName}"
+                                placeholder="Enter Vendor Name"
+                                width="100%"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="_IDGenLabel1"
+                                text="Vendor TIN"
+                                required="true"
+                            />
+                            <Input
+                                id="vendorTinInput"
+                                value="{/invoice/vendorTIN}"
+                                placeholder="Enter Vendor TIN"
+                                required="true"
+                                width="100%"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="_IDGenLabel2"
+                                text="Vendor Address"
+                            />
+                            <TextArea
+                                id="vendorAddressInput"
+                                value="{/invoice/vendorAddress}"
+                                placeholder="Enter Vendor Address"
+                                width="100%"
+                                rows="2"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <!-- Invoice Details Section -->
+                            <core:Title
+                                id="_IDGenTitle2"
+                                text="Invoice Details"
+                            />
+
+                            <Label
+                                id="_IDGenLabel3"
+                                text="Invoice Number"
+                                required="true"
+                            />
+                            <Input
+                                id="invoiceNumberInput"
+                                value="{/invoice/invoiceNumber}"
+                                placeholder="Enter Invoice Number"
+                                required="true"
+                                width="100%"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="_IDGenLabel4"
+                                text="Invoice Date"
+                                required="true"
+                            />
+                            <DatePicker
+                                id="invoiceDateInput"
+                                value="{/invoice/invoiceDate}"
+                                placeholder="YYYY-MM-DD"
+                                width="100%"
+                                displayFormat="yyyy-MM-dd"
+                                valueFormat="yyyy-MM-dd"
+                                required="true"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="_IDGenLabel34"
+                                text="SAP PO"
+                            />
+                            <Input
+                                id="sapPOInput"
+                                value="{/invoice/sapPO}"
+                                placeholder="Enter SAP PO"
+                                width="100%"
+                                editable="false"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="_IDGenLabel5"
+                                text="Purchase Order Number"
+                                required="true"
+                            />
+                            <Input
+                                id="purchaseOrderPONumberInput"
+                                value="{/invoice/purchaseOrderPONumber}"
+                                placeholder="Enter Purchase Order Number"
+                                required="true"
+                                width="100%"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="_IDGenLabel7"
+                                text="Payment Terms"
+                            />
+                            <Input
+                                id="paymentTermsInput"
+                                value="{/invoice/paymentTerms}"
+                                placeholder="Enter Payment Terms"
+                                width="100%"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <!-- Company Information Section -->
+                            <core:Title
+                                id="_IDGenTitle3"
+                                text="Company Information"
+                            />
+
+                            <Label
+                                id="_IDGenLabel8"
+                                text="Company Name"
+                                required="true"
+                            />
+                            <Input
+                                id="companyNameInput"
+                                value="{/invoice/companyName}"
+                                placeholder="Enter Company Name"
+                                required="true"
+                                width="100%"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="_IDGenLabel"
+                                text="Company Address"
+                            />
+                            <Input
+                                id="companyAddressInp"
+                                value="{/invoice/companyAddress}"
+                                placeholder="Enter Company Address"
+                                width="100%"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="_IDGenLabel9"
+                                text="Company TIN"
+                                required="true"
+                            />
+                            <Input
+                                id="companyTinInput"
+                                value="{/invoice/companyTIN}"
+                                placeholder="Enter Company TIN"
+                                required="true"
+                                width="100%"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="_IDGenLabel10"
+                                text="Company Code"
+                            />
+                            <Input
+                                id="companyCodeInp"
+                                value="{/invoice/companyCode}"
+                                placeholder="Enter Company Code"
+                                width="100%"
+                                editable="false"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="_IDGenLabel6"
+                                text="Currency Code"
+                            />
+                            <Input
+                                id="currencyCodeInput"
+                                value="{/invoice/currencyCode}"
+                                placeholder="Enter currency code"
+                                width="100%"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="messageLable"
+                                text="Message"
+                            />
+                            <Input
+                                id="messageInput"
+                                value="{/invoice/message}"
+                                placeholder="Enter message"
+                                width="100%"
+                                editable="false"
+                                class="sapUiTinyMarginBottom"
+                            />
+                        </f:content>
+                    </f:SimpleForm>
+
+                    <!-- Amount and Tax Section -->
+                    <f:SimpleForm
+                        id="amountTaxForm"
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        labelSpanXL="5"
+                        labelSpanL="5"
+                        labelSpanM="5"
+                        labelSpanS="12"
+                        emptySpanXL="0"
+                        emptySpanL="0"
+                        emptySpanM="0"
+                        emptySpanS="0"
+                        columnsXL="3"
+                        columnsL="3"
+                        columnsM="2"
+                        singleContainerFullSize="false"
+                        class="sapUiMediumMarginTop"
+                    >
+                        <f:content>
+                            <!-- Amount Details Section -->
+                            <core:Title
+                                id="_IDGenTitle4"
+                                text="Amount Details"
+                            />
+
+                            <Label
+                                id="_IDGenLabel11"
+                                text="Gross Amount in SAP"
+                            />
+                            <Input
+                                id="grossAmountSAPInput"
+                                value="{/invoice/grossAmountSAP}"
+                                type="Number"
+                                placeholder="0.00"
+                                width="100%"
+                                editable="false"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="_IDGenLabel30"
+                                text="Gross Amount in Invoice"
+                                required="true"
+                            />
+                            <Input
+                                id="grossAmountInp"
+                                value="{/invoice/grossAmount}"
+                                type="Number"
+                                placeholder="0.00"
+                                width="100%"
+                                required="true"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="_IDGenLabel15"
+                                text="Net Amount"
+                            />
+                            <Input
+                                id="netAmountInput"
+                                value="{/invoice/netAmount}"
+                                type="Number"
+                                placeholder="0.00"
+                                width="100%"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="_IDGenLabel35"
+                                text="Discount"
+                            />
+                            <Input
+                                id="discountInput"
+                                value="{/invoice/discount}"
+                                type="Number"
+                                placeholder="0.00"
+                                width="100%"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <!-- Tax Details Section -->
+                            <core:Title
+                                id="_IDGenTitle5"
+                                text="Tax Details"
+                            />
+
+                            <Label
+                                id="_IDGenLabel12"
+                                text="Tax Rate (%)"
+                            />
+                            <Input
+                                id="taxRateInput"
+                                value="{/invoice/taxRate}"
+                                type="Number"
+                                placeholder="0.00"
+                                width="100%"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="_IDGenLabel13"
+                                text="Tax Amount"
+                            />
+                            <Input
+                                id="taxAmountInput"
+                                value="{/invoice/taxAmount}"
+                                type="Number"
+                                placeholder="0.00"
+                                width="100%"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="_IDGenLabel14"
+                                text="Tax Description"
+                            />
+                            <Input
+                                id="taxDescriptionInput"
+                                value="{/invoice/taxDescription}"
+                                placeholder="Enter Tax Description"
+                                width="100%"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <Label
+                                id="_IDGenLabel33"
+                                text="Tax Type"
+                            />
+                            <Input
+                                id="taxTypeInput"
+                                value="{/invoice/taxType}"
+                                placeholder="Enter Tax Type"
+                                width="100%"
+                                editable="false"
+                                class="sapUiTinyMarginBottom"
+                            />
+
+                            <!-- Reference Document Section -->
+                            <core:Title
+                                id="_IDGenTitle7"
+                                text="Reference Document"
+                            />
+
+                            <!-- <Label text=" " /> -->
+                            <Link
+                                id="pdfLink1"
+                                text="View Original Invoice (PDF)"
+                                press=".onViewDocument"
+                            />
+                        </f:content>
+                    </f:SimpleForm>
+                </Panel>
+
+                <!-- Line Items Section -->
+                <Panel
+                    id="_IDGenPanel1"
+                    headerText="Line Items"
+                    expandable="false"
+                    expanded="true"
+                    width="100%"
+                    class="sapUiTinyMarginTop"
+                >
+                    <HBox
+                        id="_IDGenHBox16"
+                        justifyContent="End"
+                        class="sapUiSmallMarginBottom"
+                    >
+                        <Button
+                            id="_IDGenButton"
+                            icon="sap-icon://add"
+                            text="Add Item"
+                            type="Emphasized"
+                            press=".onAddLineItem"
+                        />
+                    </HBox>
+
+                    <Table
+                        id="lineItemsTable"
+                        items="{
+                            path: '/invoice/lineItems',
+                            templateShareable: false
+                        }"
+                        inset="false"
+                        width="100%"
+                        class="sapUiResponsiveMargin"
+                    >
+                        <columns>
+                            <Column
+                                id="_IDGenColumn1"
+                                width="6%"
+                                minScreenWidth="Tablet"
+                                demandPopin="true"
+                            >
+                                <Text
+                                    id="_IDGenText"
+                                    text="Line #"
+                                />
+                            </Column>
+                            <Column
+                                id="_IDGenColumn2"
+                                minScreenWidth="Desktop"
+                                demandPopin="true"
+                            >
+                                <Text
+                                    id="_IDGenText1"
+                                    text="Description"
+                                />
+                            </Column>
+                            <Column
+                                id="_IDGenColumn3"
+                                minScreenWidth="Desktop"
+                                demandPopin="true"
+                            >
+                                <Text
+                                    id="_IDGenText2"
+                                    text="Material Number"
+                                />
+                            </Column>
+                            <Column
+                                id="_IDGenColumn8"
+                                minScreenWidth="Tablet"
+                                demandPopin="true"
+                            >
+                                <Text
+                                    id="_IDGenText8"
+                                    text="Unit of Measure"
+                                />
+                            </Column>
+                            <Column
+                                id="_IDGenColumn4"
+                                minScreenWidth="Tablet"
+                                demandPopin="true"
+                            >
+                                <Text
+                                    id="_IDGenText3"
+                                    text="Quantity"
+                                />
+                            </Column>
+                            <Column
+                                id="_IDGenColumn5"
+                                minScreenWidth="Tablet"
+                                demandPopin="true"
+                            >
+                                <Text
+                                    id="_IDGenText4"
+                                    text="Unit Price"
+                                />
+                            </Column>
+                            <Column id="_IDGenColumn6">
+                                <Text
+                                    id="_IDGenText5"
+                                    text="Amount"
+                                />
+                            </Column>
+                            <Column
+                                id="_IDGenColumn7"
+                                hAlign="Center"
+                                width="5%"
+                            >
+                                <Text
+                                    id="_IDGenText6"
+                                    text=""
+                                />
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem id="_IDGenColumnListItem">
+                                <cells>
+                                    <Input
+                                        id="lineItemNumber1"
+                                        value="{lineNumber}"
+                                        width="100%"
+                                        editable="false"
+                                    />
+                                    <Input
+                                        id="ItemDesc1"
+                                        value="{description}"
+                                        width="100%"
+                                        placeholder="Enter description"
+                                    />
+                                    <Input
+                                        id="ItemMaterialNumber1"
+                                        value="{materialNumber}"
+                                        width="100%"
+                                        placeholder="Enter material number"
+                                    />
+                                    <Input
+                                        id="ItemUnitOfMeasure1"
+                                        value="{unitOfMeasure}"
+                                        width="100%"
+                                        placeholder="Enter unit of measure"
+                                    />
+                                    <Input
+                                        id="ItemQuantity1"
+                                        value="{quantity}"
+                                        type="Number"
+                                        width="100%"
+                                        placeholder="0"
+                                        liveChange=".onLineItemChange"
+                                    />
+                                    <Input
+                                        id="ItemUnitPrice1"
+                                        value="{unitPrice}"
+                                        type="Number"
+                                        width="100%"
+                                        placeholder="0.00"
+                                        liveChange=".onLineItemChange"
+                                    />
+                                    <Input
+                                        id="ItemAmount1"
+                                        value="{amount}"
+                                        type="Number"
+                                        width="100%"
+                                        placeholder="0.00"
+                                    />
+                                    <Button
+                                        id="DeleteBtn1"
+                                        icon="sap-icon://delete"
+                                        type="Transparent"
+                                        press=".onDeleteLineItem"
+                                        tooltip="Delete Line Item"
+                                    />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+
+                <!-- Action Buttons -->
+                <OverflowToolbar
+                    id="actionToolbar"
+                    class="sapUiTinyMarginTop"
+                >
+                    <ToolbarSpacer id="toolbarSpacer" />
+                    <Button
+                        id="_IDGenButton4"
+                        text="Amend"
+                        type="Emphasized"
+                        press=".onAmend"
+                    />
+                    <Button
+                        id="_IDGenButton5"
+                        text="Reject"
+                        type="Reject"
+                        press=".onReject"
+                    />
+                    <Button
+                        id="_IDGenButton6"
+                        text="Await PO"
+                        type="Default"
+                        press=".onAwaitPO"
+                    />
+                    <Button
+                        id="_IDGenButton7"
+                        text="Cancel"
+                        type="Default"
+                        press=".onCancel"
+                    />
+                </OverflowToolbar>
+            </layout:VerticalLayout>
+        </content>
+    </Page>
+</mvc:View>
